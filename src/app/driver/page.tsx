@@ -627,3 +627,4 @@ export default function DriverBlackBoxPage() {
     </div>
   );
 }
+
