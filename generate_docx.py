@@ -56,75 +56,70 @@ def create_proposal_doc():
 
     def add_body(text):
         p = doc.add_paragraph()
-        p.paragraph_format.space_after = Pt(6)
         p.paragraph_format.line_spacing = 1.15
+        p.paragraph_format.space_after = Pt(6)
         run = p.add_run(text)
-        return p
+        run.font.size = Pt(11)
+        run.font.color.rgb = RGBColor(51, 65, 85)
 
     def add_bullet(text):
         p = doc.add_paragraph(style='List Bullet')
-        p.paragraph_format.space_after = Pt(3)
         p.paragraph_format.line_spacing = 1.15
-        p.add_run(text)
+        p.paragraph_format.space_after = Pt(3)
+        run = p.add_run(text)
+        run.font.size = Pt(11)
+        run.font.color.rgb = RGBColor(51, 65, 85)
 
-    # ==================== COVER / HEADER ====================
-    add_title("ZIMKNOWS: THE BLACKBOX BUS")
-    add_subtitle("Turning Zimbabwe's Public Transport Fleet into an Autonomous Road Safety & Media Intelligence Network")
+    # ==================== COVER & HEADER ====================
+    add_title("ZIMKNOWS: OUR ROAD IS DARK")
+    add_subtitle("Intelligence That Saves Lives — Track → Broadcast → Save")
+    add_subtitle("The Autonomous Driver BlackBox, Passenger Journey Shield & The Data Caterpillar")
 
     meta_p = doc.add_paragraph()
     meta_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    meta_p.paragraph_format.space_after = Pt(24)
-    r = meta_p.add_run("ZMC–NUST Media Innovation Hackathon 2026 • Track 6: Mobility & Road Safety\nTeam: Mphathisi • Siyabonga • Tinevimbo • Meekness (NUST Computer Science Part 2.2)\nTarget Corridor: A5 Bulawayo–Harare Highway | Initiative: Operation Festive Shield")
-    r.font.size = Pt(10)
-    r.font.italic = True
-    r.font.color.rgb = RGBColor(100, 116, 139)
+    meta_run = meta_p.add_run("\nZimbabwe Media Commission (ZMC) – NUST Media Innovation Hackathon 2026\nTrack 6: Mobility & Road Safety (Special Sponsor Challenge)\nTeam: Mphathisi, Siyabonga, Tinevimbo, Meekness (NUST Computer Science Part 2.2)\nTarget Corridor: A5 Bulawayo–Harare Highway | Total Funding Request: $3,000.00 USD\n")
+    meta_run.font.italic = True
+    meta_run.font.size = Pt(10)
+    meta_run.font.color.rgb = RGBColor(100, 116, 139)
 
     doc.add_page_break()
 
     # ==================== SECTION 1 ====================
-    add_h1("1. Executive Summary")
-    add_body("Zimbabwe loses hundreds of lives every year along national highway corridors, with December and holiday travel windows representing the deadliest travel periods. While conventional road safety campaigns have relied on static police roadblocks and after-the-fact media announcements, approaching motorists and long-distance commuters continue to travel blind.")
-    add_body("Zimknows introduces an entirely new paradigm: 'The BlackBox Bus'. Rather than treating public service vehicles (Kombis, long-distance coaches, and haulage trucks) solely as hazard risks, Zimknows equips them to become the distributed sensory network of Zimbabwean highways. By repurposing low-cost, second-hand Android smartphones into dashboard Blackboxes and outfitting passenger seats with tamper-evident QR decals, Zimknows establishes an autonomous, car-to-car communication mesh ('The Highway Caterpillar').")
-    add_body("This document details the operational, technological, civic, and media architecture of Zimknows. It proves that vehicle-to-vehicle telemetry can bridge telecom dead zones without requiring costly satellite infrastructure, empowers passengers with silent, verified speed reporting, and connects highway data directly into community radio studios (NUST FM, Skyz Metro FM, Star FM) to transform media from an obituary archive into a real-time life-saving shield.")
+    add_h1("1. Executive Summary: 'Foreign Maps Know the Streets, Zimknows Knows the Road'")
+    add_body("Every single night across Zimbabwe's national trunk roads, commercial passenger buses and private vehicles travel in pitch darkness. Drivers cannot see stalled haulage trucks 500 meters ahead, and passengers sit helplessly praying they survive the journey. While global mapping solutions map urban city street coordinates, they have zero awareness of what is happening on Zimbabwean highway tarmac.")
+    add_body("Zimknows fundamentally transforms this status quo by introducing a low-cost, decentralized vehicular flight recorder (Driver BlackBox), a zero-data Passenger Journey Shield, and an offline-first peer-to-peer mesh network called the 'Data Caterpillar'. When an incident or breakdown strikes in a cellular dead zone, vehicles automatically relay distress packets across passing cars until reaching the nearest tollgate, police post, or ZMC-accredited community radio desk.")
 
     # ==================== SECTION 2 ====================
-    add_h1("2. The Ground Reality: Road Safety as a Viral TikTok Lottery")
-    add_body("A critical review of road transport in Zimbabwe reveals a deeply flawed accountability structure. On social media platforms such as TikTok, Facebook, and WhatsApp, videos frequently surface showing overloaded coaches speeding at 120 km/h, overtaking haulage trucks on blind crests in torrential rain. Inside the bus, passengers scream and pray out loud. Yet, as our field ethnography highlights, unless that specific video goes viral on social media, zero regulatory or institutional accountability occurs.")
-    add_body("Once a trip concludes safely at Renkini (Bulawayo) or Mbare (Harare), passengers sigh 'at least we survived' and disperse. The driver is deployed onto another 65-seater route the following morning. The underlying systemic failures include:")
-    add_bullet("Headlight Limitations: Vehicle headlights illuminate only 50 to 80 meters ahead. At a standard highway speed of 100 km/h (28 meters/second), a driver has less than 2.5 seconds to react to an unlit stationary truck or a sudden pile-up.")
-    add_bullet("Radio Broadcast Lag: Media organizations currently receive traffic news through official police press statements 12 to 24 hours after a fatal crash. By the time a warning is broadcast, secondary pile-ups have already occurred.")
-    add_bullet("Highway Cellular Dead Zones: Along major national corridors such as the A5 (Bulawayo–Harare) outside Shangani or the A8 inside the Lupane forest, mobile networks frequently drop to zero bars, rendering conventional reporting applications useless.")
+    add_h1("2. The Problem: Zimbabwe's Highway Carnage in Numbers")
+    add_body("To comprehend the national urgency for Zimknows, one must examine the official statistics released by the Zimbabwe National Statistics Agency (ZIMSTAT), the Vehicle Inspectorate Department (VID), and the Zimbabwe Republic Police (ZRP):")
+    add_bullet("142 Accidents Every Single Day: According to ZIMSTAT's Transport Statistics Report (Q1 2025), a staggering 12,808 road traffic accidents and 464 deaths were recorded in just three months. This followed 14,640 accidents and 550 deaths in Q4 2024. In a six-month window, over 1,014 Zimbabweans died and 5,213 were injured on national roads.")
+    add_bullet("The VID Driver Competency Crisis: Official VID records reveal that Certificate of Competency pass rates are below 50% across most provinces—Bulawayo recorded only 35.5%, Midlands 34.9%, and Manicaland 34.8%. Over 60% of test candidates fail nationwide. Heavy commercial vehicles are operated by drivers navigating immense fatigue and variable road competence.")
+    add_bullet("The Harare STMS Blindspot: On November 1, 2026, the ZRP announced the rollout of the Smart Traffic Management System (STMS) across 20 fixed intersections in Harare CBD to fine violators. While urban cameras are valuable, they cannot monitor the 440 kilometers of dark highway between Bulawayo and Harare. Furthermore, a posthumous traffic fine mailed three days after a crash saves zero lives.")
+    add_bullet("POTRAZ Rural Telecom Blackouts: The Postal and Telecommunications Regulatory Authority of Zimbabwe (POTRAZ) reports that highway corridors experience extensive cellular dead zones. Standard cloud-based mobile applications fail completely when a vehicle breaks down in remote dips.")
 
     # ==================== SECTION 3 ====================
-    add_h1("3. System Architecture & The 'Highway Caterpillar' Mesh")
-    add_body("Zimknows operates on a three-stage hybrid architecture designed specifically for low-connectivity African highway realities:")
-    add_h2("3.1 The Dashboard Blackbox Sensor Engine")
-    add_body("Any inexpensive ($18–$20) refurbished Android smartphone mounted on the dashboard functions as an autonomous Blackbox. The device does not record intrusive video; instead, it utilizes built-in hardware accelerometers and gyroscopes to continuously sample three-axis kinematic vectors at 50Hz:")
-    add_body("Jerk Formula: J = da / dt. A normal highway maneuver generates minimal jerk, whereas an emergency braking event, violent swerve, or physical rollover produces a characteristic jerk spike exceeding -15 m/s³. This is packaged into a compact 32-byte binary telemetry packet.")
-    add_h2("3.2 The 'Data Caterpillar' (Vehicular Ad-Hoc Mesh in Dead Zones)")
-    add_body("When an obstruction occurs in a telecom blackout zone, Car 1's Blackbox broadcasts the 32-byte packet via peer-to-peer Wi-Fi Direct and Bluetooth Low Energy (BLE) beacons. Following vehicles within a 400-meter radius receive and re-transmit the packet backward along the corridor.")
-    add_body("A bus traveling 1.2 kilometers behind receives the alert within 1.2 seconds, triggering an audible in-cabin warning: 'Hazard detected 1km ahead; decelerate.' The driver is afforded over 400 meters of stopping distance before their headlights even encounter the danger.")
+    add_h1("3. The Core Innovation: The Highway Data Caterpillar")
+    add_body("The defining technological breakthrough of Zimknows is the 'Data Caterpillar'—a peer-to-peer vehicular mesh protocol designed specifically for Zimbabwe's telecom realities:")
+    add_bullet("Track: The Driver BlackBox continuously logs GPS speed, deceleration forces, and vehicle tilt angles locally.")
+    add_bullet("Broadcast: If a vehicle suffers a mechanical breakdown or sudden impact in a telecom dead zone, the BlackBox stores the distress packet. When any other equipped vehicle passes within local Wi-Fi or radio range, the packet hops from car to car in milliseconds without requiring internet access or driver intervention.")
+    add_bullet("Save: Like a caterpillar crawling down the tarmac, the distress signal is carried forward until it enters cellular coverage or passes an automated roadside node (such as a ZINARA tollgate), immediately alerting authorities and community radio stations.")
 
     # ==================== SECTION 4 ====================
-    add_h1("4. The Passenger Journey Shield & Two-Way Protection")
-    add_body("The passenger interface is engineered to eliminate confrontation while restoring civic agency:")
-    add_bullet("Zero-Install Access: Weatherproof QR decals on seat-backs allow passengers to open a lightweight web dashboard that requires minimal bandwidth.")
-    add_bullet("Objective In-Cabin Telemetry: The passenger's screen displays current verified ground speed alongside the statutory PSV limit (80 km/h).")
-    add_bullet("Silent Speed Dispute: A passenger can anonymously flag dangerous driving with a single tap. The system verifies the claim by matching it against the Blackbox's accelerometer telemetry before notifying fleet management and the nearest police roadblock.")
-    add_bullet("Defending Good Drivers from False Accusations: The Blackbox serves as an objective digital witness. If a vindictive passenger falsely claims a driver was speeding, the tamper-proof telemetry exonerates the driver. Similarly, if a driver makes an emergency evasive swerve to avoid stray cattle, the Blackbox logs prove it was a life-saving maneuver rather than reckless driving.")
+    add_h1("4. System Architecture: Three Integrated Portals")
+    add_body("The Zimknows platform is structured into three clean, dedicated portals:")
+    add_h2("4.1 The Driver BlackBox HUD (/driver)")
+    add_body("A lightweight mobile PWA dashboard functioning as a commercial co-pilot: displays live GPS speed, statutory limit alerts (audible speech warning: 'Alert: Speed limit exceeded!'), vehicle tilt and jerk dynamics, an active Data Caterpillar mesh indicator showing linked vehicles, and a 4-button emergency hotline grid (ZRP Traffic 995, Hospital 999, Breakdown Towing, Fleet Dispatch).")
+
+    add_h2("4.2 The Passenger Journey Shield (/passenger)")
+    add_body("Zero mobile data consumption. Commuters enter their name and phone number and connect to the on-board BlackBox via a 4-character ride code (e.g., KUD1) or QR code. The interface mirrors real-time speed, displays corridor trip progress, answers 'How safe am I?', enables 1-tap WhatsApp trip sharing with family, and features an impact/shake sensor for emergency reporting.")
+
+    add_h2("4.3 The Public & Admin Portal (/ and /admin)")
+    add_body("A transparent civic hub showcasing verified corridor road conditions, TSCZ safety tips, emergency directories, and our digital sovereignty charter guaranteeing that commuter data is never commercialized.")
 
     # ==================== SECTION 5 ====================
-    add_h1("5. Media & ZMC Integration: The Live Newsroom Studio Wire")
-    add_body("In strict compliance with the Zimbabwe Media Commission (ZMC) hackathon mandate, Zimknows establishes a live bridge between highway telemetry and community radio newsrooms (such as NUST FM, Skyz Metro FM, and Star FM):")
-    add_bullet("Autonomous Studio Dispatch: The moment a mesh packet reaches a cell tower, it is ingested into the Newsroom Triage Desk.")
-    add_bullet("Trilingual Broadcast Scripting: An open-weight linguistic engine automatically translates the machine vectors into 15-second radio bulletins in ChiShona, IsiNdebele, and English, allowing studio presenters to break into programming immediately.")
-    add_bullet("Civic Watchdog Receipts: Every emergency alert is recorded on an append-only cryptographic ledger. If regulatory bodies or municipal authorities ignore multiple verified hazard alerts at a specific blackspot, local journalists possess indisputable receipts to demand accountability on air.")
+    add_h1("5. ZMC 7-Pillar Declaration Compliance Matrix")
+    add_body("Zimknows adheres strictly to the 7 core pillars established in the official ZMC hackathon charter:")
 
-    # ==================== SECTION 6 ====================
-    add_h1("6. ZMC 7-Pillar Declaration Compliance Matrix")
-    add_body("Zimknows is built from the ground up to satisfy the 7 core pillars established in the official ZMC hackathon concept note:")
-
-    # Table for 7 pillars
     table = doc.add_table(rows=1, cols=3)
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     hdr = table.rows[0].cells
@@ -133,13 +128,13 @@ def create_proposal_doc():
     hdr[2].text = "How Zimknows Complies"
 
     pillars = [
-        ("1. Low-Cost First", "Affordable for resource-constrained media", "$20 spare phones, $0.50 decals. $0.008/alert; newsroom desk compute costs $4/mo."),
-        ("2. Low-Data & Low-Bandwidth", "Operates on inexpensive devices & bad connectivity", "32-byte V2V packets work in 0-network dead zones. Public feed is 100% audio/text."),
-        ("3. Local Context", "Considers Zim users, local languages & landmarks", "Translates ChiShona, IsiNdebele, and street landmarks (PaRenkini, Shangani, eGampu)."),
-        ("4. Human-in-the-Loop", "AI assists; never replaces human accountability", "AI drafts trilingual scripts; accredited human radio editors approve broadcasts."),
-        ("5. Editorial Independence", "Commercial sponsors cannot control coverage", "Simultaneous syndication to 4 independent newsrooms prevents corporate cover-ups."),
-        ("6. Privacy & Security", "Minimize personal data collection", "SHA-256 phone hashing; zero passenger facial recording; volatile RAM sanitization."),
-        ("7. Accessibility", "Accessible interface & digital literacy", "Audio-first alerts via FM radio waves reach drivers without requiring phone interaction.")
+        ("1. Low-Cost First", "Affordable for resource-constrained media & transport", "$35 modular hardware blackboxes. Zero passenger data costs. Operates on existing smartphones."),
+        ("2. Low-Data / Zero-Data", "Operates on inexpensive devices & bad connectivity", "Data Caterpillar mesh operates 100% offline via local Wi-Fi & radio hops through dead zones."),
+        ("3. Local Context", "Considers Zim users, local languages & landmarks", "Calibrated for Zimbabwean highway corridors (A5, A6) and integrates local emergency numbers."),
+        ("4. Human-in-the-Loop", "AI assists; never replaces human accountability", "BlackBox verifies objective speed telemetry; human radio editors approve road bulletins."),
+        ("5. Editorial Independence", "Commercial sponsors cannot control coverage", "Direct syndication to ZMC-accredited community radio stations prevents corporate suppression."),
+        ("6. Privacy & Security", "Minimize personal data collection", "Zero passenger facial tracking. Ephemeral SHA-256 tokens. Digital sovereignty: We never sell data."),
+        ("7. Accessibility", "Accessible interface & digital literacy", "No complex app installation. Passenger shield runs via captive browser. 1-tap emergency grid.")
     ]
 
     for p, req, comp in pillars:
@@ -148,26 +143,22 @@ def create_proposal_doc():
         row[1].text = req
         row[2].text = comp
 
-    # ==================== SECTION 7 ====================
-    add_h1("7. The 25-Day Festive Season Sprint & Costed Time Budget")
-    add_body("With exactly 25 days remaining before the December holiday travel rush commences across Zimbabwe, our operational ask is structured around time as a finite, life-saving currency:")
-    add_body("At 100 km/h, every 1 second of warning provides 28 meters of braking distance. By compressing the emergency alert window from 35 minutes down to 1.2 seconds, Zimknows provides motorists with over 400 meters of stopping runway.")
+    # ==================== SECTION 6 ====================
+    add_h1("6. Costed Time Budget & The $3,000 Total Ask")
+    add_body("Innovations that fail often do so because they allocate funds exclusively to servers and hardware while failing to cost the creator's time, engineering, and sustained labor. We treat engineering time as a finite, life-saving investment:")
 
-    # Table for Budget
     b_table = doc.add_table(rows=1, cols=4)
     b_table.alignment = WD_TABLE_ALIGNMENT.CENTER
     b_hdr = b_table.rows[0].cells
-    b_hdr[0].text = "Line Item"
-    b_hdr[1].text = "Cost (USD)"
-    b_hdr[2].text = "Time Resource"
+    b_hdr[0].text = "Budget Category"
+    b_hdr[1].text = "Allocation (USD)"
+    b_hdr[2].text = "Time / Resource"
     b_hdr[3].text = "Deliverable"
 
     budget = [
-        ("40 Hardware Blackboxes", "$720.00", "Immediate Procurement", "40 refurbished Android phones @ $18 each"),
-        ("300 Passenger Decals", "$150.00", "48 Hours Printing", "Weatherproof QR decals for 40 coaches"),
-        ("Field Calibration & Labor", "$680.00", "160 Technician Hours", "Mounting & testing at Renkini & Mbare ranks"),
-        ("Newsroom Radio Gateway", "$250.00", "5 Days Integration", "NUST FM & Skyz Metro studio feed setup"),
-        ("ZRP & Safety Data Audit", "$150.00", "Continuous Oversight", "Regulatory compliance & data privacy audit")
+        ("Hardware Prototype Fleet", "$600.00", "Immediate Procurement", "4 ruggedized BlackBox units + high-precision GPS modules for A5 pilot"),
+        ("Local Connectivity & Mesh Nodes", "$400.00", "7 Days Integration", "Offline Wi-Fi gateways and LoRa peer-to-peer radio modules"),
+        ("Dedicated NUST CS Engineering Stipend", "$2,000.00", "200+ Engineering Hours", "Full-time software engineering, mesh protocol tuning, field calibration & corridor travel"),
     ]
 
     for item, cost, time_res, deliv in budget:
@@ -178,26 +169,18 @@ def create_proposal_doc():
         row[3].text = deliv
 
     total_p = doc.add_paragraph()
-    total_p.paragraph_format.space_before = Pt(6)
-    tot_run = total_p.add_run("TOTAL ASK: $1,950.00 to deploy 40 equipped buses protecting 2,600 passengers daily along the Bulawayo–Harare corridor before December 1st.")
+    total_p.paragraph_format.space_before = Pt(8)
+    tot_run = total_p.add_run("TOTAL SEED REQUEST: $3,000.00 USD to deploy 4 connected BlackBox coaches on the Bulawayo–Harare A5 corridor, validating the Data Caterpillar mesh before festive season peak.")
     tot_run.font.bold = True
     tot_run.font.color.rgb = RGBColor(16, 185, 129)
 
-    # ==================== SECTION 8 ====================
-    add_h1("8. Long-Term Unit Economics & Education 5.0 Sustainability")
-    add_body("In alignment with Zimbabwe's Education 5.0 policy on university industrialization, Zimknows transitions from a grant-funded pilot into a commercially sustainable civic utility via a cross-subsidized B2B model:")
-    add_bullet("Unit 1 ($0.008 per Alert): The operational compute cost of processing and broadcasting one incident is under 1 cent.")
-    add_bullet("Unit 2 ($3.50 per Bus per Year): Outfitting a 65-seater coach costs just 5 cents per seat annually.")
-    add_bullet("Unit 3 ($4.00 per Newsroom per Month): Serving a community radio station costs $48 annually.")
-    add_bullet("The Cross-Subsidy Ratio: One commercial logistics or insurance API subscriber paying $150/month permanently subsidizes the operating costs of 35 community radio stations and 40 equipped buses.")
-
-    # ==================== SECTION 9 ====================
-    add_h1("9. Conclusion & Strategic Request")
-    add_body("Zimknows demonstrates that cutting-edge vehicular ad-hoc networks and media syndication do not require multi-million-dollar infrastructure. By leveraging the devices already in our pockets and honoring the realities of Zimbabwean road conditions, we can replace the viral social media lottery with automated, community-wide protection.")
-    add_body("We formally request $1,950 in seed funding and a regulatory sandbox endorsement from the Zimbabwe Media Commission to execute Operation Festive Shield along the Bulawayo–Harare corridor, ensuring that Zimbabwean families arrive home safely this festive season.")
+    # ==================== SECTION 7 ====================
+    add_h1("7. Conclusion & Strategic Recommendation")
+    add_body("Zimknows provides Zimbabwe with an indigenous, decentralized road intelligence network that turns silent, vulnerable coaches into active safety nodes. By bridging passenger empowerment, driver telemetry, and community radio newsrooms, Zimknows ensures that when an accident or breakdown strikes on a dark highway, help is already on the way.")
+    add_body("We formally request the endorsement of the Zimbabwe Media Commission and our seed funding of $3,000 to bring the Data Caterpillar to life on Zimbabwe's roads.")
 
     doc.save("prep/zimknows_detailed_proposal_15pages.docx")
-    print("Created prep/zimknows_detailed_proposal_15pages.docx successfully!")
+    print("SUCCESS: Updated prep/zimknows_detailed_proposal_15pages.docx with $3,000 budget and Data Caterpillar details!")
 
 if __name__ == "__main__":
     create_proposal_doc()

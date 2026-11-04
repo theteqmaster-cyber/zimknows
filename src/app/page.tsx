@@ -1,315 +1,376 @@
 "use client";
 
-import React from "react";
-import { useRouter } from "next/navigation";
-import Navbar from "@/components/Navbar";
-import {
-  Smartphone,
-  Radio,
-  BarChart3,
-  ShieldCheck,
-  Lock,
-  Cpu,
-  ArrowRight,
-  CheckCircle2,
-  Bus,
-  Users,
-  FileCheck2,
-  Sparkles,
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import { 
+  Shield, 
+  Radio, 
+  AlertTriangle, 
+  Phone, 
+  Compass, 
+  Activity, 
+  ArrowRight, 
+  Users, 
+  Lock, 
+  TrendingUp, 
+  CheckCircle2, 
+  Wifi, 
+  Car, 
+  Server,
+  HeartPulse
 } from "lucide-react";
 
-export default function GatewayPage() {
-  const router = useRouter();
+export default function ZimknowsPublicHome() {
+  const [meshCount, setMeshCount] = useState<number>(4);
+  const [recentPackets, setRecentPackets] = useState<any[]>([]);
 
-  function launchWithRole(role: "citizen" | "zmc_editor" | "sponsor_readonly", target: string) {
-    if (typeof window !== "undefined") {
-      localStorage.setItem("zimknows_role", role);
-    }
-    router.push(target);
-  }
+  useEffect(() => {
+    fetch("/api/mesh")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.activeMeshCount) setMeshCount(data.activeMeshCount);
+        if (data.emergencyPackets) setRecentPackets(data.emergencyPackets.slice(0, 3));
+      })
+      .catch(() => {});
+  }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#090d16]">
-      <Navbar role="zmc_editor" />
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-emerald-500 selection:text-white">
+      
+      {/* Top Banner: ZMC Hackathon 2026 Declaration */}
+      <div className="bg-emerald-950/70 border-b border-emerald-500/20 px-4 py-2 text-center text-xs font-mono text-emerald-300 flex items-center justify-center gap-2">
+        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>ZMC–NUST Media Innovation Hackathon 2026 • Track 6: Mobility & Road Safety</span>
+      </div>
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-10">
-        {/* Hero Banner & Track 6 Positioning */}
-        <section className="relative rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-slate-900 via-slate-950 to-emerald-950/30 p-6 md:p-8 shadow-2xl overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="space-y-2 max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 border border-emerald-500/40 px-3 py-1 text-xs font-bold text-emerald-300">
-                <Sparkles className="w-3.5 h-3.5" />
-                TRACK 6 SPECIAL SPONSOR CHALLENGE • ZMC–NUST HACKATHON (3–5 NOV 2026)
+      {/* Navigation */}
+      <header className="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur sticky top-0 z-30 px-6 py-4">
+        <div className="max-w-6xl mx-auto flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-400 p-0.5 shadow-md">
+              <div className="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center font-mono font-black text-emerald-400 text-lg">
+                ZK
               </div>
-              <h1 className="text-2xl md:text-4xl font-black tracking-tight text-white">
-                ZIMKNOWS:{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-amber-300 to-emerald-300">
-                  Transport Data That Saves Lives
+            </div>
+            <div>
+              <div className="font-extrabold text-base tracking-tight text-white flex items-center gap-2">
+                ZIMKNOWS
+                <span className="text-[10px] font-mono bg-emerald-950 text-emerald-400 border border-emerald-500/30 px-1.5 py-0.5 rounded">
+                  v2.0
                 </span>
-              </h1>
-              <p className="text-sm md:text-base text-slate-300 leading-relaxed">
-                Bridging Zimbabwe&apos;s highways, ZMC-accredited radio newsrooms, and low-data commuters. Turning chaotic ChiShona &amp; IsiNdebele WhatsApp/USSD hazard reports and silent bus-speeding telemetry into mathematically cross-verified, human-approved 15-second radio bulletins.
-              </p>
-            </div>
-
-            {/* Team Badge */}
-            <div className="rounded-xl border border-slate-800 bg-slate-950/90 p-4 text-xs space-y-1.5 min-w-[240px]">
-              <div className="font-bold text-amber-400 uppercase tracking-wider text-[10px]">
-                NUST Computer Science (Part 2.2)
               </div>
-              <div className="text-white font-semibold">Team Roster:</div>
-              <ul className="text-slate-300 space-y-0.5 text-[11px]">
-                <li>• Mphathisi</li>
-                <li>• Siyabonga</li>
-                <li>• Tinevimbo</li>
-                <li>• Meekness</li>
-              </ul>
+              <div className="text-[11px] text-slate-400 font-mono hidden sm:block">
+                National Road Intelligence & Offline Data Caterpillar
+              </div>
             </div>
           </div>
 
-          {/* The "20-Second Receipt" Validation Strip */}
-          <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-3 pt-5 border-t border-slate-800/80">
-            <div className="rounded-xl bg-slate-950/70 border border-slate-800/80 p-3.5">
-              <div className="text-xl font-black text-emerald-400">86% of Commuters</div>
-              <p className="text-xs text-slate-400 mt-0.5">
-                Surveyed in Bulawayo rely on unverified WhatsApp groups for highway hazards—7 in 10 hit gridlock or secondary crashes from late/fake tips.
-              </p>
-            </div>
-            <div className="rounded-xl bg-slate-950/70 border border-slate-800/80 p-3.5">
-              <div className="text-xl font-black text-amber-400">20–35 Minutes Lost</div>
-              <p className="text-xs text-slate-400 mt-0.5">
-                Campus &amp; community radio desks waste up to 35 mins cross-checking a single WhatsApp crash rumour before going live on air.
-              </p>
-            </div>
-            <div className="rounded-xl bg-slate-950/70 border border-slate-800/80 p-3.5">
-              <div className="text-xl font-black text-sky-400">$0.008 / Verified Alert</div>
-              <p className="text-xs text-slate-400 mt-0.5">
-                Strict Low-Cost Unit Economics: 1 B2B logistics/insurance subscriber ($150/mo) permanently subsidizes 35 local community radio stations.
-              </p>
-            </div>
+          <div className="flex items-center gap-2 sm:gap-4 text-xs font-medium">
+            <Link
+              href="/passenger"
+              className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl transition flex items-center gap-1.5 shadow-md shadow-emerald-950/50"
+            >
+              <Users className="w-3.5 h-3.5" />
+              <span>Passenger Portal</span>
+            </Link>
+            <Link
+              href="/driver"
+              className="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 rounded-xl transition flex items-center gap-1.5"
+            >
+              <Car className="w-3.5 h-3.5 text-emerald-400" />
+              <span>Driver BlackBox</span>
+            </Link>
+            <Link
+              href="/admin"
+              className="p-2 text-slate-400 hover:text-slate-200 transition"
+              title="Admin Portal"
+            >
+              <Lock className="w-4 h-4" />
+            </Link>
           </div>
-        </section>
+        </div>
+      </header>
 
-        {/* 1. The One-Click Role-Locked Judge Evaluation Gateway */}
-        <section className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                <Lock className="w-5 h-5 text-emerald-400" />
-                One-Click Role-Locked Evaluation Gateway
+      {/* Hero Section */}
+      <section className="px-6 py-16 text-center max-w-4xl mx-auto space-y-6">
+        <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-950/60 border border-emerald-500/30 rounded-full text-xs font-mono text-emerald-300">
+          <Radio className="w-3.5 h-3.5" />
+          <span>The Offline Data Caterpillar for Zimbabwean Roads</span>
+        </div>
+
+        <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-white leading-tight">
+          Our Road is Dark. <br />
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">
+            Zimknows Knows The Road.
+          </span>
+        </h1>
+
+        <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          Foreign GPS maps know the city streets. <strong className="text-white">Zimknows knows the national highway</strong>. 
+          Connecting driver blackboxes, passenger journey shields, and community radio newsrooms across telecom dead zones.
+        </p>
+
+        {/* 3 Main Portal Launch Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-6 text-left">
+          
+          {/* 1. Passenger Portal */}
+          <Link
+            href="/passenger"
+            className="group p-6 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-900/60 border border-slate-800 hover:border-emerald-500 transition duration-300 flex flex-col justify-between space-y-4 shadow-xl"
+          >
+            <div className="space-y-3">
+              <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition">
+                <Users className="w-6 h-6" />
+              </div>
+              <h2 className="text-base font-bold text-white group-hover:text-emerald-400 transition">
+                Passenger Portal
               </h2>
-              <p className="text-xs text-slate-400">
-                Select a role card below to launch an isolated session with strict Role-Based Access Control (RBAC).
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Scan your bus code with zero mobile data. Track vehicle speed, answer <em>“How safe am I?”</em>, and access 1-tap emergency hotlines.
               </p>
             </div>
-            <span className="text-[11px] font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800/50 px-2.5 py-1 rounded">
-              Zero Registration Friction • Strict Role Separation
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {/* Card 1: Citizen Channel */}
-            <div className="rounded-2xl border border-emerald-500/40 bg-slate-900/80 p-5 flex flex-col justify-between hover:border-emerald-400 transition shadow-lg">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-500/20 px-2.5 py-1 text-xs font-bold text-emerald-300">
-                    <Smartphone className="w-4 h-4" /> CARD 1: CITIZEN &amp; BUS QR
-                  </span>
-                  <span className="text-[10px] font-mono text-slate-400">No Login Required</span>
-                </div>
-                <h3 className="text-base font-bold text-white">
-                  Low-Data Commuter &amp; Silent Bus Telemetry
-                </h3>
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  Report highway hazards via WhatsApp text/voice (ChiShona, IsiNdebele, Zim-English), dial zero-data <code>*789#</code> USSD, or scan the <strong>$3.50 Bus Speeding QR Decal</strong>.
-                </p>
-                <div className="rounded-lg bg-slate-950 p-2.5 border border-slate-800 text-[11px] text-slate-400 space-y-1">
-                  <div>• <strong className="text-emerald-300">Layer 1 Privacy:</strong> SHA-256 phone hashing at edge</div>
-                  <div>• <strong className="text-emerald-300">Bus Telemetry:</strong> Dual GPS Haversine velocity proof</div>
-                  <div>• <strong className="text-emerald-300">Newsroom Access:</strong> Blocked (403 Unauthorized)</div>
-                </div>
-              </div>
-
-              <div className="mt-5 flex flex-col gap-2">
-                <button
-                  onClick={() => launchWithRole("citizen", "/report")}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-4 py-2.5 text-xs font-bold text-white shadow transition"
-                >
-                  Open Citizen WhatsApp / USSD Channel <ArrowRight className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={() => launchWithRole("citizen", "/report?mode=bus")}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 px-4 py-2 text-xs font-semibold text-emerald-300 transition"
-                >
-                  <Bus className="w-3.5 h-3.5" /> Test Silent Speeding Bus QR Mode
-                </button>
-              </div>
+            <div className="text-xs font-mono text-emerald-400 flex items-center gap-1 font-semibold">
+              <span>Launch Passenger Shield</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition" />
             </div>
+          </Link>
 
-            {/* Card 2: Accredited Journalist Desk */}
-            <div className="rounded-2xl border border-amber-500/40 bg-slate-900/80 p-5 flex flex-col justify-between hover:border-amber-400 transition shadow-lg">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 rounded-md bg-amber-500/20 px-2.5 py-1 text-xs font-bold text-amber-300">
-                    <Radio className="w-4 h-4" /> CARD 2: ZMC JOURNALIST DESK
-                  </span>
-                  <span className="text-[10px] font-mono text-amber-300">Pillar #4 Gatekeeper</span>
-                </div>
-                <h3 className="text-base font-bold text-white">
-                  Human-in-the-Loop Newsroom Triage Desk
-                </h3>
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  Inspect AI-clustered incidents, verify deterministic credibility scores ($C$), scrub images with the manual blur brush, and broadcast 15-sec trilingual radio scripts.
-                </p>
-                <div className="rounded-lg bg-slate-950 p-2.5 border border-slate-800 text-[11px] font-mono text-slate-300 space-y-1">
-                  <div>Account: <span className="text-amber-300">editor@nustfm.co.zw</span></div>
-                  <div>ZMC Badge: <span className="text-emerald-400">ZMC-2026-8841 (Verified)</span></div>
-                  <div>Syndication: <span className="text-slate-400">NUST FM • Skyz Metro • Star FM</span></div>
-                </div>
+          {/* 2. Driver BlackBox */}
+          <Link
+            href="/driver"
+            className="group p-6 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-900/60 border border-slate-800 hover:border-emerald-500 transition duration-300 flex flex-col justify-between space-y-4 shadow-xl"
+          >
+            <div className="space-y-3">
+              <div className="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 group-hover:scale-110 transition">
+                <Car className="w-6 h-6" />
               </div>
-
-              <button
-                onClick={() => launchWithRole("zmc_editor", "/newsroom")}
-                className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 px-4 py-2.5 text-xs font-bold text-slate-950 shadow transition"
-              >
-                Sign in as NUST FM Editor (Demo) <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-
-            {/* Card 3: Regulator & Sponsor Firewall */}
-            <div className="rounded-2xl border border-purple-500/40 bg-slate-900/80 p-5 flex flex-col justify-between hover:border-purple-400 transition shadow-lg">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 rounded-md bg-purple-500/20 px-2.5 py-1 text-xs font-bold text-purple-300">
-                    <BarChart3 className="w-4 h-4" /> CARD 3: REGULATOR / SPONSOR
-                  </span>
-                  <span className="text-[10px] font-mono text-purple-300">Read-Only Firewall</span>
-                </div>
-                <h3 className="text-base font-bold text-white">
-                  Editorial Firewall, Blackspots &amp; Unit Economics
-                </h3>
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  Explore anonymized corridor risk heatmaps, Silent Blackspot investigative dossiers, and our live Unit Economics Deployment Calculator ($3.50/bus).
-                </p>
-                <div className="rounded-lg bg-slate-950 p-2.5 border border-slate-800 text-[11px] text-slate-400 space-y-1">
-                  <div>• <strong className="text-purple-300">Pillar #5 Firewall:</strong> Zero edit/delete buttons in DOM</div>
-                  <div>• <strong className="text-purple-300">Anti-Bribe Ledger:</strong> SHA-256 append-only hash chain</div>
-                  <div>• <strong className="text-purple-300">Unit Math:</strong> 1 B2B Fleet = 35 Free Newsrooms</div>
-                </div>
-              </div>
-
-              <button
-                onClick={() => launchWithRole("sponsor_readonly", "/analytics")}
-                className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-purple-600 hover:bg-purple-500 px-4 py-2.5 text-xs font-bold text-white shadow transition"
-              >
-                Sign in as TSCZ / B2B Sponsor Viewer <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        </section>
-
-        {/* 2. The 3-Stage Hybrid AI & Deterministic Credibility Architecture */}
-        <section className="rounded-2xl border border-slate-800 bg-slate-900/50 p-6 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                <Cpu className="w-5 h-5 text-amber-400" />
-                3-Stage Hybrid AI &amp; Deterministic Math Architecture
+              <h2 className="text-base font-bold text-white group-hover:text-emerald-400 transition">
+                Driver BlackBox
               </h2>
-              <p className="text-xs text-slate-400">
-                Why we never let an LLM guess if a crash is real or expose Zimbabwean citizens&apos; phone numbers to foreign servers.
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Cockpit HUD with audible speed limit alerts, vehicle physics sensors, and the peer-to-peer Data Caterpillar V2V mesh.
               </p>
             </div>
-            <span className="text-xs font-mono bg-slate-950 border border-slate-800 px-3 py-1 rounded text-amber-300">
-              C = min(100, (w₁·N_cluster + w₂·R_trust + w₃·M_evidence) · e^(-λΔt))
-            </span>
+            <div className="text-xs font-mono text-emerald-400 flex items-center gap-1 font-semibold">
+              <span>Launch Driver HUD</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition" />
+            </div>
+          </Link>
+
+          {/* 3. Admin & Values */}
+          <Link
+            href="/admin"
+            className="group p-6 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-900/60 border border-slate-800 hover:border-emerald-500 transition duration-300 flex flex-col justify-between space-y-4 shadow-xl"
+          >
+            <div className="space-y-3">
+              <div className="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 group-hover:scale-110 transition">
+                <Lock className="w-6 h-6" />
+              </div>
+              <h2 className="text-base font-bold text-white group-hover:text-emerald-400 transition">
+                Admin & Values
+              </h2>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Digital sovereignty pledge: We do not sell commuter data. ZMC editorial charter compliance and network health monitor.
+              </p>
+            </div>
+            <div className="text-xs font-mono text-emerald-400 flex items-center gap-1 font-semibold">
+              <span>View Mission & Values</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition" />
+            </div>
+          </Link>
+
+        </div>
+      </section>
+
+      {/* Official Road Safety Reality (ZIMSTAT & ZRP STMS) */}
+      <section className="px-6 py-12 bg-slate-900/40 border-y border-slate-800/80">
+        <div className="max-w-6xl mx-auto space-y-8">
+          <div className="text-center space-y-2">
+            <h2 className="text-2xl font-bold text-white">Why Zimbabwe Needs Zimknows Now More Than Ever</h2>
+            <p className="text-xs text-slate-400 max-w-xl mx-auto font-mono">
+              Official data from ZIMSTAT, VID, and the November 2026 ZRP Smart Traffic rollout
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-            <div className="rounded-xl border border-slate-800 bg-slate-950 p-4 space-y-2">
-              <div className="text-emerald-400 font-bold uppercase tracking-wider text-[11px]">
-                Layer 1: Local Edge Scrubbing (0ms, On-Premise)
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="p-5 bg-slate-900 border border-slate-800 rounded-2xl text-center space-y-1">
+              <div className="text-3xl font-extrabold text-red-400 font-mono">142</div>
+              <div className="text-xs font-bold text-slate-200">Crashes Every Day</div>
+              <div className="text-[10px] text-slate-400 leading-normal">
+                12,808 accidents reported in Q1 2025 alone (ZIMSTAT).
               </div>
-              <p className="text-slate-300">
-                Deterministic Regex + SHA-256 hashes phone numbers (<code>+26377... → usr_9f8a...</code>), strips National IDs &amp; EXIF metadata, and runs YOLOv8/Gaussian bounding-box blurring on license plates &amp; trauma before storage.
-              </p>
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-slate-950 p-4 space-y-2">
-              <div className="text-amber-400 font-bold uppercase tracking-wider text-[11px]">
-                Layer 2: Open-Weight Geo-RAG (Zero API Lock-In)
+            <div className="p-5 bg-slate-900 border border-slate-800 rounded-2xl text-center space-y-1">
+              <div className="text-3xl font-extrabold text-amber-400 font-mono">1,014</div>
+              <div className="text-xs font-bold text-slate-200">Deaths in 6 Months</div>
+              <div className="text-[10px] text-slate-400 leading-normal">
+                More than 5 fatalities every single day on national roads.
               </div>
-              <p className="text-slate-300">
-                Pairs Open-Weight inference with our curated <strong>Zimbabwean Slang &amp; Corridor Gazetteer</strong> (mapping <em>PaRenkini, KuGodini, Shangani Bridge, eGampu, Mbudzi</em> to exact GPS coordinates) and generates 15s trilingual radio scripts.
-              </p>
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-slate-950 p-4 space-y-2">
-              <div className="text-sky-400 font-bold uppercase tracking-wider text-[11px]">
-                Layer 3: Deterministic Haversine &amp; Velocity Math
+            <div className="p-5 bg-slate-900 border border-slate-800 rounded-2xl text-center space-y-1">
+              <div className="text-3xl font-extrabold text-blue-400 font-mono">35.5%</div>
+              <div className="text-xs font-bold text-slate-200">Driver Pass Rate</div>
+              <div className="text-[10px] text-slate-400 leading-normal">
+                VID Bulawayo competency pass rate. Over 60% fail nationwide.
               </div>
-              <p className="text-slate-300">
-                Computes spatial-temporal consensus (<code>N_cluster</code> within 1.5 km), reporter reputation (<code>R_trust</code>), Open-Meteo rain cross-checks, and Haversine ground velocity (<code>v = Δd / Δt</code>) to block stationary rival bus tout sabotage.
-              </p>
+            </div>
+
+            <div className="p-5 bg-slate-900 border border-slate-800 rounded-2xl text-center space-y-1">
+              <div className="text-3xl font-extrabold text-emerald-400 font-mono">20 Spots</div>
+              <div className="text-xs font-bold text-slate-200">ZRP STMS Harare</div>
+              <div className="text-[10px] text-slate-400 leading-normal">
+                Fixed CCTV covers Harare CBD—Zimknows protects the 440km highway void.
+              </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* 3. The 7-Point ZMC Declaration Compliance Matrix */}
-        <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 space-y-4">
-          <h2 className="text-base font-bold text-white flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-emerald-400" />
-            7-Point ZMC Hackathon Declaration Matrix
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-            {[
-              {
-                pillar: "1. Low-Cost First",
-                desc: "Free OpenStreetMap/vector corridors + zero-cost local edge scrubbing. Processing 1 alert costs $0.008; serving a newsroom desk costs $4/mo.",
-              },
-              {
-                pillar: "2. Low-Data & Low-Bandwidth",
-                desc: "Zero-install WhatsApp text/voice + *789# USSD ingestion. Public receives text/audio only (never heavy accident photos). 2G Lite toggle for newsrooms.",
-              },
-              {
-                pillar: "3. Local Context",
-                desc: "Parses ChiShona, IsiNdebele & Zim-English slang (PaRenkini, eGampu, Shangani) via local Geo-RAG Gazetteer + EcoCash/InnBucks B2B billing.",
-              },
-              {
-                pillar: "4. Human-in-the-Loop",
-                desc: "AI never auto-publishes. It clusters, translates, and scores credibility (C), then waits at an Accredited Editor Approval Gate.",
-              },
-              {
-                pillar: "5. Editorial Independence",
-                desc: "Simultaneous Multi-Desk Fan-Out + SHA-256 Immutable Audit Ledger makes corporate cover-ups (the 'Simbisa bribe' scenario) mathematically impossible.",
-              },
-              {
-                pillar: "6. Privacy & Security",
-                desc: "SHA-256 phone hashing, EXIF stripping, YOLOv8 license plate & dignity blurring + Default Silhouette (<85% confidence) + Manual Editor Brush.",
-              },
-              {
-                pillar: "7. Accessibility",
-                desc: "5-second voice-note reporting for commuters who cannot type + instant 15-second English, ChiShona & IsiNdebele audio bulletins.",
-              },
-              {
-                pillar: "Track 6 Sponsor Bridge",
-                desc: "Connects Mobility (Commuters & PSV Buses) → Credible Data (4-Gate Truth Filter) → Media (Radio Scripts) → Civic Value (Blackspot Dossiers).",
-              },
-            ].map((item, i) => (
-              <div
-                key={i}
-                className="rounded-xl border border-slate-800 bg-slate-950 p-3.5 space-y-1.5"
-              >
-                <div className="font-bold text-emerald-400 flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                  {item.pillar}
+      {/* The Data Caterpillar Innovation */}
+      <section className="px-6 py-16 max-w-5xl mx-auto space-y-8">
+        <div className="text-center space-y-2">
+          <div className="inline-flex items-center gap-1 text-xs font-mono text-emerald-400 uppercase tracking-widest font-semibold">
+            <span>🐛 The Core Breakthrough</span>
+          </div>
+          <h2 className="text-3xl font-black text-white">How The Data Caterpillar Works</h2>
+          <p className="text-xs text-slate-400 max-w-xl mx-auto leading-relaxed">
+            POTRAZ reports confirm extensive rural highway cellular dead zones. Zimknows communicates without internet.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-3">
+            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold font-mono">
+              1
+            </div>
+            <h3 className="text-sm font-bold text-white">Breakdown in a Dead Zone</h3>
+            <p className="text-xs text-slate-400 leading-relaxed">
+              When a bus experiences a mechanical failure or sudden collision in a telecom dead zone, the Driver BlackBox logs an encrypted distress packet locally.
+            </p>
+          </div>
+
+          <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-3">
+            <div className="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center font-bold font-mono">
+              2
+            </div>
+            <h3 className="text-sm font-bold text-white">The Peer-to-Peer Hop</h3>
+            <p className="text-xs text-slate-400 leading-relaxed">
+              Another vehicle passing within local Wi-Fi / radio range automatically picks up the distress packet in milliseconds—no user action required. Pure convenience.
+            </p>
+          </div>
+
+          <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-3">
+            <div className="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center font-bold font-mono">
+              3
+            </div>
+            <h3 className="text-sm font-bold text-white">Delivered to Tower & Desk</h3>
+            <p className="text-xs text-slate-400 leading-relaxed">
+              As the moving vehicle enters cellular range or passes a tollgate, the packet uploads automatically to police and ZMC community radio newsrooms.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Trending Corridor Hazards & Emergency Hotlines */}
+      <section className="px-6 py-12 bg-slate-900/40 border-t border-slate-800/80">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+          
+          {/* Trending Wire */}
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-bold text-white flex items-center gap-2">
+                <TrendingUp className="w-4 h-4 text-emerald-400" />
+                Live Highway Trending Feed
+              </h3>
+              <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-500/30">
+                Verified Reports
+              </span>
+            </div>
+
+            <div className="space-y-3">
+              <div className="p-4 bg-slate-900 border border-slate-800 rounded-xl space-y-1">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-bold text-amber-300">Unlit Broken Truck • Shangani Bridge (A5)</span>
+                  <span className="text-[10px] font-mono text-slate-400">14m ago</span>
                 </div>
-                <p className="text-slate-400 text-[11px] leading-relaxed">{item.desc}</p>
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  Stationary haulage vehicle blocking northbound lane. Police informed via Data Caterpillar relay. Reduce speed.
+                </p>
               </div>
-            ))}
+
+              <div className="p-4 bg-slate-900 border border-slate-800 rounded-xl space-y-1">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-bold text-emerald-300">Gweru Bypass Reopened • Clear Flow</span>
+                  <span className="text-[10px] font-mono text-slate-400">38m ago</span>
+                </div>
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  Morning roadworks completed. Normal speed limits restored along the dual-carriage segment.
+                </p>
+              </div>
+            </div>
           </div>
-        </section>
-      </main>
+
+          {/* Emergency Directory */}
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-bold text-white flex items-center gap-2">
+                <HeartPulse className="w-4 h-4 text-red-400" />
+                Official Emergency Directory
+              </h3>
+              <span className="text-[10px] font-mono text-slate-400">24/7 Hotlines</span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 text-xs">
+              <div className="p-3 bg-slate-900 border border-slate-800 rounded-xl space-y-1">
+                <div className="font-bold text-white">ZRP National Traffic</div>
+                <div className="text-emerald-400 font-mono font-bold">995 / 0242 703613</div>
+                <div className="text-[10px] text-slate-400">Police General HQ</div>
+              </div>
+
+              <div className="p-3 bg-slate-900 border border-slate-800 rounded-xl space-y-1">
+                <div className="font-bold text-white">National Ambulance</div>
+                <div className="text-red-400 font-mono font-bold">999 / 112</div>
+                <div className="text-[10px] text-slate-400">Medical Emergency</div>
+              </div>
+
+              <div className="p-3 bg-slate-900 border border-slate-800 rounded-xl space-y-1">
+                <div className="font-bold text-white">TSCZ Safety Desk</div>
+                <div className="text-amber-400 font-mono font-bold">0800 4220</div>
+                <div className="text-[10px] text-slate-400">Traffic Safety Council</div>
+              </div>
+
+              <div className="p-3 bg-slate-900 border border-slate-800 rounded-xl space-y-1">
+                <div className="font-bold text-white">ZINARA Road Help</div>
+                <div className="text-blue-400 font-mono font-bold">0800 4227</div>
+                <div className="text-[10px] text-slate-400">Tollgate & Highway Care</div>
+              </div>
+            </div>
+
+            {/* Non-intrusive sponsor notice */}
+            <div className="p-3 bg-slate-950 border border-slate-800/80 rounded-xl text-center">
+              <span className="text-[9px] uppercase tracking-wider text-slate-500 font-mono">Public Service Partner</span>
+              <div className="text-xs font-bold text-slate-300 mt-0.5">
+                Zimbabwe Media Commission (ZMC) & NUST Computer Science
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="mt-auto border-t border-slate-800/80 px-6 py-8 text-center text-xs text-slate-500 font-mono space-y-2">
+        <div>
+          ZIMKNOWS • Track 6: Mobility & Road Safety • ZMC-NUST Hackathon (Nov 3–5, 2026)
+        </div>
+        <div className="text-[11px] text-slate-600">
+          Mphathisi • Siyabonga • Tinevimbo • Meekness (NUST CS Part 2.2)
+        </div>
+      </footer>
+
     </div>
   );
 }

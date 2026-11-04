@@ -6,7 +6,7 @@ from pptx.dml.color import RGBColor
 
 def create_deck():
     prs = Presentation()
-    # 16:9 widescreen
+    # 16:9 widescreen layout
     prs.slide_width = Inches(13.333)
     prs.slide_height = Inches(7.5)
 
@@ -16,6 +16,7 @@ def create_deck():
     WHITE = RGBColor(248, 250, 252)
     GRAY = RGBColor(148, 163, 184)
     ROSE = RGBColor(244, 63, 94)
+    CYAN = RGBColor(56, 189, 248)
 
     blank_layout = prs.slide_layouts[6]
 
@@ -30,7 +31,7 @@ def create_deck():
     s1 = prs.slides.add_slide(blank_layout)
     add_bg(s1)
 
-    tx1 = s1.shapes.add_textbox(Inches(1.0), Inches(1.2), Inches(11.3), Inches(5.0))
+    tx1 = s1.shapes.add_textbox(Inches(1.0), Inches(1.0), Inches(11.3), Inches(5.5))
     tf1 = tx1.text_frame
     tf1.word_wrap = True
 
@@ -41,23 +42,28 @@ def create_deck():
     p0.font.color.rgb = EMERALD
 
     p1 = tf1.add_paragraph()
-    p1.text = "ZIMKNOWS: THE BLACKBOX BUS"
+    p1.text = "ZIMKNOWS: OUR ROAD IS DARK"
     p1.font.size = Pt(44)
     p1.font.bold = True
     p1.font.color.rgb = WHITE
 
     p2 = tf1.add_paragraph()
-    p2.text = "Turning Zimbabwe's Transport Fleet into an Autonomous Road Safety Radar"
+    p2.text = "\"Foreign maps know the streets. Zimknows knows the road.\""
     p2.font.size = Pt(22)
     p2.font.bold = True
     p2.font.color.rgb = GOLD
 
     p3 = tf1.add_paragraph()
-    p3.text = "\nTeam: Mphathisi • Siyabonga • Tinevimbo • Meekness (NUST Computer Science Part 2.2)\nTarget Corridor: A5 Bulawayo–Harare Highway | Deployment Sprint: Operation Festive Shield"
-    p3.font.size = Pt(14)
-    p3.font.color.rgb = GRAY
+    p3.text = "\nEvery day, drivers drive blind. Every day, passengers travel blind.\nZimknows introduces the autonomous Driver BlackBox, Passenger Shield, and the Data Caterpillar."
+    p3.font.size = Pt(16)
+    p3.font.color.rgb = WHITE
 
-    # ==================== SLIDE 2: The Problem ====================
+    p4 = tf1.add_paragraph()
+    p4.text = "\nTeam: Mphathisi • Siyabonga • Tinevimbo • Meekness (NUST Computer Science Part 2.2)\nTarget Corridor: A5 Bulawayo–Harare Highway | 4-Minute Presentation"
+    p4.font.size = Pt(13)
+    p4.font.color.rgb = GRAY
+
+    # ==================== SLIDE 2: 142 Crashes a Day Reality ====================
     s2 = prs.slides.add_slide(blank_layout)
     add_bg(s2)
     tx2 = s2.shapes.add_textbox(Inches(1.0), Inches(0.8), Inches(11.3), Inches(6.0))
@@ -65,27 +71,27 @@ def create_deck():
     tf2.word_wrap = True
 
     p = tf2.paragraphs[0]
-    p.text = "THE GROUND REALITY: ROAD SAFETY AS A VIRAL TIKTOK LOTTERY"
+    p.text = "THE GRIM REALITY: 142 CRASHES EVERY SINGLE DAY"
     p.font.size = Pt(26)
     p.font.bold = True
-    p.font.color.rgb = GOLD
-
-    p = tf2.add_paragraph()
-    p.text = "\n1. The Helpless Passenger: Last week on Zimbabwean TikTok, a bus was speeding blindly in the dark. Passengers were screaming and praying out loud. But unless that video trends, zero accountability happens. Tomorrow morning, that driver is back on the road."
-    p.font.size = Pt(16)
-    p.font.color.rgb = WHITE
-
-    p = tf2.add_paragraph()
-    p.text = "\n2. The Headlight Death Trap: Headlights and hazard lights only reach 50–80 meters. At 100 km/h, that gives drivers less than 2.5 seconds to react to an unlit stationary truck. It's the secondary pile-ups in the dark that kill."
-    p.font.size = Pt(16)
-    p.font.color.rgb = WHITE
-
-    p = tf2.add_paragraph()
-    p.text = "\n3. The 30km Telecom Blackouts: Outside Shangani and Lupane, Econet has zero network bars. Every standard reporting app is a dead brick on highway stretches where life-saving information is needed most."
-    p.font.size = Pt(16)
     p.font.color.rgb = ROSE
 
-    # ==================== SLIDE 3: The Solution ====================
+    p = tf2.add_paragraph()
+    p.text = "\n• ZIMSTAT Official Data (Q1 2025): 12,808 road accidents and 464 deaths reported in just 3 months. In Q4 festive peak: 14,640 crashes and 550 deaths. Over 1,014 Zimbabweans died in 6 months—more than 5 fatalities every day."
+    p.font.size = Pt(15)
+    p.font.color.rgb = WHITE
+
+    p = tf2.add_paragraph()
+    p.text = "\n• VID Driver Competency Crisis: Driver test pass rate in Bulawayo is only 35.5%, Midlands 34.9%, Manicaland 34.8%. Over 60% fail nationwide. Inexperienced and fatigued commercial drivers operate 70-seater passenger coaches."
+    p.font.size = Pt(15)
+    p.font.color.rgb = WHITE
+
+    p = tf2.add_paragraph()
+    p.text = "\n• The Harare STMS Void: On Nov 1st, ZRP deployed AI cameras at 20 fixed spots in Harare CBD. But 20 cameras in Harare cannot see 440km of pitch-dark national highways (Shangani, Battlefields, Lupane). And a fine mailed 3 days after a crash saves zero lives."
+    p.font.size = Pt(15)
+    p.font.color.rgb = GOLD
+
+    # ==================== SLIDE 3: The Highway Blindspot ====================
     s3 = prs.slides.add_slide(blank_layout)
     add_bg(s3)
     tx3 = s3.shapes.add_textbox(Inches(1.0), Inches(0.8), Inches(11.3), Inches(6.0))
@@ -93,27 +99,27 @@ def create_deck():
     tf3.word_wrap = True
 
     p = tf3.paragraphs[0]
-    p.text = "THE SOLUTION: THE DASHBOARD BLACKBOX & PASSENGER SHIELD"
+    p.text = "THE DOUBLE BLINDSPOT: PASSENGERS & DRIVERS"
     p.font.size = Pt(26)
     p.font.bold = True
-    p.font.color.rgb = EMERALD
-
-    p = tf3.add_paragraph()
-    p.text = "\n• The $20 Dashboard Blackbox: Repurpose any spare Android phone on the driver's dash. Built-in accelerometers continuously record kinematic motion, speed, and emergency braking without needing expensive hardware."
-    p.font.size = Pt(16)
-    p.font.color.rgb = WHITE
-
-    p = tf3.add_paragraph()
-    p.text = "\n• The Passenger Journey Shield: A $0.50 weatherproof QR sticker on seat-backs. Passengers scan to view real in-cabin speed. If the driver speeds, a 1-tap silent flag logs verified proof to the operator and nearest ZRP roadblock."
-    p.font.size = Pt(16)
-    p.font.color.rgb = WHITE
-
-    p = tf3.add_paragraph()
-    p.text = "\n• Two-Way Protection: Protects drivers from false passenger blame! If a passenger falsely claims the driver was speeding, the Blackbox telemetry acts as an independent digital referee, proving compliance."
-    p.font.size = Pt(16)
     p.font.color.rgb = GOLD
 
-    # ==================== SLIDE 4: The Highway Caterpillar ====================
+    p = tf3.add_paragraph()
+    p.text = "\n• The Passenger's Anguish: \"How safe am I? How safe is my child? Who can I report to in panic?\" Currently, passengers film speeding buses on TikTok out of sheer terror. If the video does not go viral, zero accountability occurs."
+    p.font.size = Pt(16)
+    p.font.color.rgb = WHITE
+
+    p = tf3.add_paragraph()
+    p.text = "\n• The Driver's Vulnerability: Professional drivers face sudden unlit broken trucks, severe fatigue, and false blame when passengers panic without objective telemetry. They have no co-pilot to warn them before exceeding safe limits."
+    p.font.size = Pt(16)
+    p.font.color.rgb = WHITE
+
+    p = tf3.add_paragraph()
+    p.text = "\n• The Hotline Barrier: Emergency hotlines for police (995) and ambulance (999) feel too distant and inaccessible when traveling in high-speed transit. There is no instant, verified bridge between commuters, drivers, and authorities."
+    p.font.size = Pt(16)
+    p.font.color.rgb = GRAY
+
+    # ==================== SLIDE 4: The Innovation: Data Caterpillar ====================
     s4 = prs.slides.add_slide(blank_layout)
     add_bg(s4)
     tx4 = s4.shapes.add_textbox(Inches(1.0), Inches(0.8), Inches(11.3), Inches(6.0))
@@ -121,33 +127,27 @@ def create_deck():
     tf4.word_wrap = True
 
     p = tf4.paragraphs[0]
-    p.text = "THE INNOVATION: THE HIGHWAY CATERPILLAR (V2V MESH)"
+    p.text = "THE INNOVATION: THE HIGHWAY DATA CATERPILLAR"
     p.font.size = Pt(26)
     p.font.bold = True
-    p.font.color.rgb = GOLD
-
-    p = tf4.add_paragraph()
-    p.text = "\nHow do vehicles communicate when cell towers show 'No Service'?"
-    p.font.size = Pt(18)
-    p.font.bold = True
-    p.font.color.rgb = WHITE
-
-    p = tf4.add_paragraph()
-    p.text = "\n1. Kinematic Shockwave Jerk: When Car 1 brakes hard before an unlit truck, its accelerometer calculates a Jerk Spike (-18.4 m/s³), packaging it into an ultra-light 32-byte math packet."
-    p.font.size = Pt(15)
-    p.font.color.rgb = GRAY
-
-    p = tf4.add_paragraph()
-    p.text = "\n2. Car-to-Car Whispering Chain: Car 1 beams the 32-byte packet via Wi-Fi Direct/Bluetooth to Car 2, which hops it to Car 3 over 1 kilometer behind in under 1.2 seconds."
-    p.font.size = Pt(15)
     p.font.color.rgb = EMERALD
 
     p = tf4.add_paragraph()
-    p.text = "\n3. 400 Meters of Stopping Runway: A driver 1km back hears an audible dashboard chime: 'Hazard 1.1km ahead. Decelerate.' The secondary pile-up is prevented in the pitch dark."
-    p.font.size = Pt(15)
+    p.text = "\n• POTRAZ Telecom Reality: Rural highway corridors have massive cellular dead zones. Centralized cloud/app store apps fail completely when passengers and drivers need them most."
+    p.font.size = Pt(16)
     p.font.color.rgb = WHITE
 
-    # ==================== SLIDE 5: The Media Engine ====================
+    p = tf4.add_paragraph()
+    p.text = "\n• Peer-to-Peer Vehicle Mesh: Vehicles link automatically over local Wi-Fi and radio. In a cellular dead zone, if vehicle BB-01 has a breakdown or emergency, another vehicle passing by automatically picks up the distress packet in milliseconds."
+    p.font.size = Pt(16)
+    p.font.color.rgb = CYAN
+
+    p = tf4.add_paragraph()
+    p.text = "\n• Carried to Safety: Like a caterpillar crawling down the road, passing vehicles hop the distress packet along the highway until it reaches the nearest connected cell tower, tollgate, or police checkpoint. Zero data bundles. Pure convenience."
+    p.font.size = Pt(16)
+    p.font.color.rgb = GOLD
+
+    # ==================== SLIDE 5: Driver BlackBox HUD ====================
     s5 = prs.slides.add_slide(blank_layout)
     add_bg(s5)
     tx5 = s5.shapes.add_textbox(Inches(1.0), Inches(0.8), Inches(11.3), Inches(6.0))
@@ -155,27 +155,32 @@ def create_deck():
     tf5.word_wrap = True
 
     p = tf5.paragraphs[0]
-    p.text = "THE MEDIA ENGINE: TURNING RADIO FROM OBITUARIES TO LIFESAVERS"
+    p.text = "THE DRIVER BLACKBOX: DASHBOARD CO-PILOT"
     p.font.size = Pt(26)
     p.font.bold = True
     p.font.color.rgb = EMERALD
 
     p = tf5.add_paragraph()
-    p.text = "\n• Moving Beyond Late Press Releases: Currently, radio newsrooms wait 12 hours for police statements about who died yesterday. Zimknows connects the highway mesh directly to the studio triage desk."
-    p.font.size = Pt(16)
+    p.text = "\n• Live Speed HUD & Audible Alerts: Real-time speedometer calibrated against statutory limits. When exceeding safe speed, the BlackBox speaks aloud: \"Alert: Speed limit exceeded! Please reduce speed.\""
+    p.font.size = Pt(15)
     p.font.color.rgb = WHITE
 
     p = tf5.add_paragraph()
-    p.text = "\n• 15-Second Trilingual Audio Bulletins: When telemetry reaches a cell tower, AI drafts ready-to-read scripts in ChiShona, IsiNdebele, and English for Skyz Metro FM, NUST FM, and Star FM presenters."
-    p.font.size = Pt(16)
+    p.text = "\n• Data Caterpillar Linked Indicator: Live HUD badge showing nearby connected blackboxes (e.g. \"[🐛 Data Caterpillar: 4 BlackBoxes Linked]\")."
+    p.font.size = Pt(15)
+    p.font.color.rgb = CYAN
+
+    p = tf5.add_paragraph()
+    p.text = "\n• Vehicle Dynamics Sensors: Calibrated accelerometer measuring tilt angle, lateral jerk (m/s³), and rapid deceleration shocks."
+    p.font.size = Pt(15)
+    p.font.color.rgb = WHITE
+
+    p = tf5.add_paragraph()
+    p.text = "\n• Emergency 4-Grid: 1-tap direct access to ZRP Traffic (995), Hospital (999), Heavy Towing Recovery, and Fleet Base Dispatch."
+    p.font.size = Pt(15)
     p.font.color.rgb = GOLD
 
-    p = tf5.add_paragraph()
-    p.text = "\n• Civic Watchdog Receipts: Every emergency tip and hazard is permanently hashed. If ZINARA or police ignore 14 verified warnings on Shangani Bridge, journalists have the receipts to demand answers live on air."
-    p.font.size = Pt(16)
-    p.font.color.rgb = WHITE
-
-    # ==================== SLIDE 6: 7-Pillar Compliance ====================
+    # ==================== SLIDE 6: Passenger Journey Shield ====================
     s6 = prs.slides.add_slide(blank_layout)
     add_bg(s6)
     tx6 = s6.shapes.add_textbox(Inches(1.0), Inches(0.8), Inches(11.3), Inches(6.0))
@@ -183,17 +188,32 @@ def create_deck():
     tf6.word_wrap = True
 
     p = tf6.paragraphs[0]
-    p.text = "ZMC HACKATHON 7-PILLAR COMPLIANCE MATRIX"
+    p.text = "THE PASSENGER SHIELD: ZERO-DATA TRANSIT PROTECTION"
     p.font.size = Pt(26)
     p.font.bold = True
-    p.font.color.rgb = GOLD
+    p.font.color.rgb = EMERALD
 
     p = tf6.add_paragraph()
-    p.text = "\n1. Low-Cost First: $20 spare phones + $0.50 seat decals; $0.008 per alert; newsroom compute costs $4/mo.\n2. Low-Data & Low-Bandwidth: 32-byte V2V packets work in 0-network dead zones; public gets audio/text.\n3. Local Context: Built for local highway corridors (A5 Shangani, Khami Rd, Norton) in Shona & Ndebele.\n4. Human-in-the-Loop: AI only translates; accredited human radio editors approve broadcasts.\n5. Editorial Independence: Simultaneous syndication to 4 newsrooms stops corporate bribe cover-ups.\n6. Privacy & Security: SHA-256 phone hashing; zero passenger facial recording; pure physics telemetry.\n7. Accessibility: Audio-first alerts reach drivers on FM radio without touching a screen."
+    p.text = "\n• Frictionless Connect: No app store download, no mobile data. Commuter enters Name + Phone, scans the bus QR code or enters a 4-letter ride code (e.g. KUD1)."
     p.font.size = Pt(15)
     p.font.color.rgb = WHITE
 
-    # ==================== SLIDE 7: The Ask & Time Currency ====================
+    p = tf6.add_paragraph()
+    p.text = "\n• Live BlackBox Mirror: Passenger phone mirrors real-time speed, corridor waypoint, and answers \"How safe am I?\" with a dynamic safety score."
+    p.font.size = Pt(15)
+    p.font.color.rgb = CYAN
+
+    p = tf6.add_paragraph()
+    p.text = "\n• Share Trip with Family: One-click status ping to loved ones via WhatsApp/SMS containing verified vehicle telemetry and live checkpoint."
+    p.font.size = Pt(15)
+    p.font.color.rgb = WHITE
+
+    p = tf6.add_paragraph()
+    p.text = "\n• The Panic Button & Physical Shake Sensor: Commuter can tap the emergency alert or physically shake device to simulate violent jerk/collision, logging a tamper-proof SHA-256 incident ticket."
+    p.font.size = Pt(15)
+    p.font.color.rgb = ROSE
+
+    # ==================== SLIDE 7: Live Cascade Simulation ====================
     s7 = prs.slides.add_slide(blank_layout)
     add_bg(s7)
     tx7 = s7.shapes.add_textbox(Inches(1.0), Inches(0.8), Inches(11.3), Inches(6.0))
@@ -201,52 +221,68 @@ def create_deck():
     tf7.word_wrap = True
 
     p = tf7.paragraphs[0]
-    p.text = "THE ASK: OPERATION FESTIVE SHIELD ($1,950 & 25 DAYS)"
+    p.text = "INCIDENT CASCADE: FROM PHONE SHAKE TO RADIO BULLETIN"
     p.font.size = Pt(26)
     p.font.bold = True
-    p.font.color.rgb = ROSE
+    p.font.color.rgb = GOLD
 
     p = tf7.add_paragraph()
-    p.text = "\nWhy Time is our Primary Currency: In 25 days, Zimbabwe enters the deadliest travel window of the year. At 100 km/h, 1 second is 28 meters of stopping distance. Compressing alert times from 35 mins to 1.2s saves lives."
+    p.text = "\n• The Stage Demo Simulation: Since we cannot bring a 10-ton bus onto the stage, shaking the mobile phone simulates a sudden violent deceleration, collision, or passenger panic event in real time."
     p.font.size = Pt(15)
     p.font.color.rgb = WHITE
 
     p = tf7.add_paragraph()
-    p.text = "\nExact Budget Allocation ($1,950):\n• 40 Hardware Blackboxes ($720): Refurbished Androids for pilot fleet.\n• 300 Passenger QR Decals ($150): Seat-back weather-proof vinyl.\n• Field Calibration & Onboarding ($680): 160 technician hours ($4.25/hr) along Byo–Harare corridor.\n• Newsroom Radio Uplink ($250): NUST FM and Skyz Metro gateway infrastructure.\n• ZRP & Safety Data Audit ($150): Regulatory compliance review."
-    p.font.size = Pt(14)
-    p.font.color.rgb = GRAY
+    p.text = "\n• Local Multi-Device Cascade: The alert instantly rings on the Driver BlackBox HUD and notifies all connected passenger shields on the bus Wi-Fi network."
+    p.font.size = Pt(15)
+    p.font.color.rgb = CYAN
 
-    # ==================== SLIDE 8: The Closing Vision ====================
+    p = tf7.add_paragraph()
+    p.text = "\n• Data Caterpillar Relay: Even in a telecom dead zone at Shangani Bridge, passing vehicle BB-02 picks up the distress packet and delivers it to the nearest tollgate."
+    p.font.size = Pt(15)
+    p.font.color.rgb = WHITE
+
+    p = tf7.add_paragraph()
+    p.text = "\n• ZMC Community Radio Triage: Verified alerts land at NUST FM / ZBC newsrooms to air 15-second radio bulletins, preventing lethal secondary highway pile-ups."
+    p.font.size = Pt(15)
+    p.font.color.rgb = EMERALD
+
+    # ==================== SLIDE 8: The Ask & 2026 Rollout ====================
     s8 = prs.slides.add_slide(blank_layout)
     add_bg(s8)
-    tx8 = s8.shapes.add_textbox(Inches(1.0), Inches(1.2), Inches(11.3), Inches(5.0))
+    tx8 = s8.shapes.add_textbox(Inches(1.0), Inches(0.8), Inches(11.3), Inches(6.0))
     tf8 = tx8.text_frame
     tf8.word_wrap = True
 
     p = tf8.paragraphs[0]
-    p.text = "THE CLOSING VISION: BRINGING EVERYONE HOME ALIVE"
-    p.font.size = Pt(28)
+    p.text = "THE ASK: $3,000 SEED DEPLOYMENT & DIGITAL SOVEREIGNTY"
+    p.font.size = Pt(26)
     p.font.bold = True
     p.font.color.rgb = EMERALD
 
     p = tf8.add_paragraph()
-    p.text = "\nWe didn't build software for an imaginary Silicon Valley. We built a system for the reality of Zimbabwean highways."
-    p.font.size = Pt(20)
+    p.text = "\n• Costing Time & Engineering ($3,000 Total Allocation):"
+    p.font.size = Pt(16)
     p.font.bold = True
     p.font.color.rgb = WHITE
 
     p = tf8.add_paragraph()
-    p.text = "\nWith $1,950 and 25 days, Zimknows will equip 40 buses, protect 2,600 passengers a day, and turn our community radio newsrooms into live life-saving highway desks before Christmas."
-    p.font.size = Pt(18)
+    p.text = "  1. Hardware Prototype Fleet ($600): 4 ruggedized BlackBox units + high-precision GPS sensors for Bulawayo–Harare A5 pilot.\n  2. Local Connectivity & Mesh Nodes ($400): Offline bus Wi-Fi gateways and LoRa peer-to-peer radio modules.\n  3. Dedicated NUST CS Engineering Stipend ($2,000): Full-time software development, highway corridor testing, and deployment travel. (We cost our time because sustainable innovations pay the creators!)."
+    p.font.size = Pt(14)
+    p.font.color.rgb = CYAN
+
+    p = tf8.add_paragraph()
+    p.text = "\n• Our Digital Sovereignty Pledge: We do not sell commuter data. All telemetry is owned by the national transport ecosystem under the ZMC Editorial Charter."
+    p.font.size = Pt(15)
     p.font.color.rgb = GOLD
 
     p = tf8.add_paragraph()
-    p.text = "\nLive Prototype & Presenter Remote: https://zimknows.vercel.app\nThank you — Any Questions?"
-    p.font.size = Pt(16)
-    p.font.color.rgb = GRAY
+    p.text = "\n\"Track → Broadcast → Save: Let us turn Zimbabwe's dark roads into safe corridors.\""
+    p.font.size = Pt(15)
+    p.font.bold = True
+    p.font.color.rgb = WHITE
 
     prs.save("prep/zimknows_pitch_deck_8slides.pptx")
-    print("Created prep/zimknows_pitch_deck_8slides.pptx successfully!")
+    print("SUCCESS: Generated prep/zimknows_pitch_deck_8slides.pptx with 8 updated slides!")
 
 if __name__ == "__main__":
     create_deck()
