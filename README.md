@@ -24,3 +24,7 @@ ZimKnows exists to transform fragmented transport observations into structured, 
 ---
 
 *ZimKnows — Transport Data That Saves Lives.*
+
+---
+
+*Built by **Mphathisi Ndlovu** (`Teqmaster` / `Mphatic`) under **M.P.A.S** · [mphathisi.com](https://mphathisi.com) · [iDevMight29K](https://idevmight29k.vercel.app) · [@theteqmaster-cyber](https://github.com/theteqmaster-cyber)*
