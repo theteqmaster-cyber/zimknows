@@ -366,8 +366,18 @@ export default function ZimknowsPublicHome() {
         <div>
           ZIMKNOWS • Track 6: Mobility & Road Safety • ZMC-NUST Hackathon (Nov 3–5, 2026)
         </div>
-        <div className="text-[11px] text-slate-600">
-          Mphathisi • Siyabonga • Tinevimbo • Meekness (NUST CS Part 2.2)
+        <div className="text-[11px] text-slate-500">
+          <a href="https://mphathisi.com" target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:text-emerald-400 underline underline-offset-2">
+            Mphathisi Ndlovu
+          </a>{" "}
+          • Siyabonga • Tinevimbo • Meekness (NUST CS Part 2.2) •{" "}
+          <a href="https://idevmight29k.vercel.app" target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:text-emerald-400 underline underline-offset-2">
+            iDevMight29K (M.P.A.S)
+          </a>{" "}
+          •{" "}
+          <a href="https://github.com/theteqmaster-cyber/zimknows" target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:text-emerald-400 underline underline-offset-2">
+            GitHub
+          </a>
         </div>
       </footer>
 
